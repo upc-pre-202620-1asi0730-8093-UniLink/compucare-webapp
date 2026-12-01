@@ -61,8 +61,8 @@ server.use((req, res, next) => {
 });
 
 // ---------- EP01 IAM ----------
-// Pagos: el navegador obtiene un token de prueba en Culqi Checkout (sandbox); el mock solo lo valida.
-const isCulqiToken = (token) => typeof token === 'string' && /^tkn_test_\w+/.test(token);
+// Pagos: el navegador obtiene un PaymentMethod de prueba con Stripe.js (modo test); el mock solo lo valida.
+const isTestPaymentMethod = (token) => typeof token === 'string' && /^pm_\w+/.test(token);
 
 // US-02 (IDs según el informe, sección 3.1)
 server.post('/auth/login', (req, res) => {
@@ -79,7 +79,7 @@ const createSubscription = (companyId, planId) => {
     preventiveTotal: p.preventiveVisits, preventiveUsed: 0, startedAt: now(), renewsAt: nextMonth(), status: 'active'});
 };
 
-// US-01 / US-35 (pago del plan en Culqi sandbox)
+// US-01 / US-35 (pago del plan con Stripe en modo test)
 server.post('/auth/register', (req, res) => {
   const {company = {}, admin = {}, planId, payment} = req.body || {};
   if (!/^\d{11}$/.test(company.ruc || '') || !company.name || !admin.name || !admin.email || !admin.password)
@@ -88,7 +88,7 @@ server.post('/auth/register', (req, res) => {
   if (byEmail(admin.email)) return bad(res, 'El correo ya está registrado', 409);
   if (planId) {
     if (!find('plans', planId)) return bad(res, 'Plan inexistente');
-    if (!isCulqiToken(payment?.token)) return bad(res, 'Token de Culqi (sandbox) requerido');
+    if (!isTestPaymentMethod(payment?.token)) return bad(res, 'PaymentMethod de prueba de Stripe requerido');
   }
   const c = insert('companies', {name: company.name, ruc: company.ruc, createdAt: now()});
   const u = insert('users', {name: admin.name, email: admin.email, password: admin.password, role: 'admin', companyId: c.id, phone: '', position: 'Administrador'});
@@ -237,19 +237,19 @@ server.get('/subscriptions/balance', allow('admin'), (req, res) => {
   return s ? res.json(balanceOf(s)) : bad(res, 'Sin suscripción activa', 404);
 });
 
-// US-05 (pago en Culqi sandbox)
+// US-05 (pago con Stripe en modo test)
 server.post('/subscriptions', allow('admin'), (req, res) => {
   const {planId, billing} = req.body || {};
   if (!find('plans', planId) || !billing?.name || !billing?.email) return bad(res, 'Plan y datos de facturación son obligatorios');
-  if (!isCulqiToken(req.body?.payment?.token)) return bad(res, 'Token de Culqi (sandbox) requerido');
+  if (!isTestPaymentMethod(req.body?.payment?.token)) return bad(res, 'PaymentMethod de prueba de Stripe requerido');
   res.status(201).json(balanceOf(createSubscription(req.user.companyId, planId)));
 });
 
-// US-31 (pago en Culqi sandbox)
+// US-31 (pago con Stripe en modo test)
 server.post('/subscriptions/renew', allow('admin'), (req, res) => {
   const s = getSub(req.user.companyId);
   if (!s) return bad(res, 'Sin suscripción activa', 404);
-  if (!isCulqiToken(req.body?.token)) return bad(res, 'Token de Culqi (sandbox) requerido');
+  if (!isTestPaymentMethod(req.body?.token)) return bad(res, 'PaymentMethod de prueba de Stripe requerido');
   const p = find('plans', s.planId);
   update('subscriptions', s.id, {hoursTotal: p.hours, hoursUsed: 0, preventiveTotal: p.preventiveVisits, preventiveUsed: 0, startedAt: now(), renewsAt: nextMonth()});
   res.json(balanceOf(find('subscriptions', s.id)));
@@ -385,14 +385,14 @@ server.put('/quotes/:id/status', allow('admin'), (req, res) => {
   res.json(find('quotes', q.id));
 });
 
-// US-27 (pago en Culqi sandbox)
+// US-27 (pago con Stripe en modo test)
 server.post('/quotes/:id/pay', allow('admin'), (req, res) => {
   const q = find('quotes', req.params.id);
   if (!q || q.companyId !== req.user.companyId) return bad(res, 'Cotización no encontrada', 404);
   if (q.status !== 'APPROVED') return bad(res, 'Solo se pueden pagar cotizaciones aprobadas');
-  if (!isCulqiToken(req.body?.token)) return bad(res, 'Token de Culqi (sandbox) requerido');
-  // El mock no llama a Culqi: registra un cargo ficticio. La API ASP.NET Core sí cobra en el sandbox.
-  update('quotes', q.id, {status: 'PAID', paidAt: now(), receipt: `chr_mock_${String(q.id).padStart(5, '0')}`});
+  if (!isTestPaymentMethod(req.body?.token)) return bad(res, 'PaymentMethod de prueba de Stripe requerido');
+  // El mock no llama a Stripe: registra un pago ficticio. La API ASP.NET Core sí cobra en modo test.
+  update('quotes', q.id, {status: 'PAID', paidAt: now(), receipt: `pi_mock_${String(q.id).padStart(5, '0')}`});
   res.json(find('quotes', q.id));
 });
 
