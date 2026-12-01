@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-11-30
+
+### Added
+- Integration with the CompuCare Platform REST API (ASP.NET Core) through Axios, with JWT bearer authentication; the interface language is sent so API errors are localized.
+- Deployment as an Azure Static Web App: production API base URL, SPA navigation fallback and GitHub Actions workflow.
+- Translations for every screen and for domain labels and statuses.
+- Automatic refresh of ticket and quotation queues between users.
+- Link back to the landing page from the sign-in screens.
+- Test accounts and sample data in `docs/test-data.md`.
+
 ## [1.0.0] - 2026-11-30
 
 ### Added
