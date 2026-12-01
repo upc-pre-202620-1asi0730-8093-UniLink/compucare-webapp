@@ -7,6 +7,7 @@ import useIamStore from '../../../iam/application/iam.store.js'
 import { useStripePayment } from '../../../quotations/application/use-stripe-payment.js'
 import { useFeedback } from '../../../shared/presentation/use-feedback.js'
 import { formatDate, formatMoney } from '../../../shared/presentation/format.js'
+import { maxDevicesOf } from '../../domain/plan-coverage.js'
 import PageHeader from '../../../shared/presentation/page-header.vue'
 import PageFooter from '../../../shared/presentation/page-footer.vue'
 
@@ -237,11 +238,12 @@ function renew() {
                 </div>
 
                 <strong>{{ formatMoney(plan.price) }}</strong>
-                <span class="cc-stat-caption">por mes</span>
+                <span class="cc-stat-caption">{{ t('screens.subscription.perMonthCaption') }}</span>
 
                 <ul style="margin: 18px 0 22px; padding: 0; list-style: none; display: grid; gap: 10px; color: #344b51; font-size: 13px">
-                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ plan.hours }} horas de soporte</li>
-                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ plan.preventiveVisits }} visita(s) preventiva(s)</li>
+                  <li v-if="maxDevicesOf(plan)"><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ t('screens.subscription.planDevices', { count: maxDevicesOf(plan) }) }}</li>
+                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ t('screens.subscription.planHours', { count: plan.hours }) }}</li>
+                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ t('screens.subscription.planVisits', { count: plan.preventiveVisits }) }}</li>
                 </ul>
 
                 <button
