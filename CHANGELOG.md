@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-01
+
+### Added
+- The plan catalog shows how many devices each plan covers (Básico 5, Empresarial 15, Integral 20).
+
+### Changed
+- Card payments use Stripe test mode instead of Culqi sandbox, because Culqi requires a RUC to enable its test environment. The card number is entered in Stripe's secure field and only a PaymentMethod id (`pm_...`) reaches the API (`pk_test_` keys only).
+- Quotations, plan subscriptions, renewals and the first month on company sign-up are paid with Stripe test cards.
+- The demo API accepts Stripe test PaymentMethods.
+- Plan features in the subscription catalog are translated (Spanish and English).
+
 ## [3.0.0] - 2026-11-30
 
 ### Added
