@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - 2026-11-30
+
+### Added
+- Vue 3 + Vite web application organized by bounded context, with Pinia stores, PrimeVue components and Vue Router guards by role.
+- BC01 Identity and Access: sign-in, company sign-up with an optional plan, password recovery, employees and profile.
+- BC02 Equipment: company locations, equipment inventory with filters, assignment to employees and device history.
+- BC03 Subscriptions: company dashboard, plan subscription and renewal, support-hour balance and preventive maintenance scheduling.
+- BC04 Service Requests: issue reporting for employees, ticket assignment for UniLink support and the technician workflow.
+- BC05 Quotations: quotation history, approval or rejection and a simulated payment receipt.
+- Spanish and English language switcher.
+- JSON Server demo API with the business rules of each bounded context.

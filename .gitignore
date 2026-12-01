@@ -1,0 +1,12 @@
+node_modules
+dist
+.env.local
+*.log
+.env*
+!.env.example
+!.env.production
+
+node_modules/
+dist/
+
+.idea/
