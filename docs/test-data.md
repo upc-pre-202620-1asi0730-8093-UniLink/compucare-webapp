@@ -91,7 +91,7 @@ En Scalar: ejecuta `POST /api/v1/auth/login`, copia el `token` de la respuesta y
 
 | Formulario | Valores de prueba |
 | --- | --- |
-| Pago en Culqi sandbox (registro, suscripción, renovación y cotizaciones) | Tarjetas de prueba de Culqi: Visa `4111 1111 1111 1111` (09/30, CVV 123) aprobada; Visa `4000 0400 0000 0008` (03/30, CVV 295) rechazada por fondos insuficientes. Requiere `VITE_CULQI_PUBLIC_KEY=pk_test_...` en la Web App y `Culqi:SecretKey=sk_test_...` en la API. La tarjeta se ingresa en Culqi Checkout; CompuCare no recibe ni guarda sus datos. |
+| Pago con Stripe en modo test (registro, suscripción, renovación y cotizaciones) | Tarjetas de prueba de Stripe: `4242 4242 4242 4242` aprobada; `4000 0000 0000 9995` rechazada por fondos insuficientes; `4000 0000 0000 0002` rechazo genérico. Cualquier fecha futura y cualquier CVC. Requiere `VITE_STRIPE_PUBLISHABLE_KEY=pk_test_...` en la Web App y `Stripe__SecretKey=sk_test_...` en la API. La tarjeta se ingresa en el campo seguro de Stripe; CompuCare no recibe ni guarda sus datos. |
 | Registrar una empresa nueva | Nombre: `Ferretería El Sol E.I.R.L.` · RUC: `20512345678` (11 dígitos, no usado) · Admin: `admin@elsol.pe` · Contraseña: mínimo 6 caracteres |
 | RUC ya registrado (debe dar error 409) | `20123456789` o `20601234567` |
 | Crear empleado | Nombre, correo nuevo (ej. `nuevo.empleado@mype.pe`), cargo opcional |

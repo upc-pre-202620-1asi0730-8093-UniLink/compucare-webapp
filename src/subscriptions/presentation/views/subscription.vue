@@ -4,7 +4,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useConfirm } from 'primevue'
 import useSubscriptionStore from '../../application/subscription.store.js'
 import useIamStore from '../../../iam/application/iam.store.js'
-import { useCulqiPayment } from '../../../quotations/application/use-culqi-payment.js'
+import { useStripePayment } from '../../../quotations/application/use-stripe-payment.js'
 import { useFeedback } from '../../../shared/presentation/use-feedback.js'
 import { formatDate, formatMoney } from '../../../shared/presentation/format.js'
 import PageHeader from '../../../shared/presentation/page-header.vue'
@@ -15,7 +15,7 @@ const iam = useIamStore()
 const confirm = useConfirm()
 const { ok, fail } = useFeedback()
 const { t } = useI18n({ useScope: 'global' })
-const { requestToken } = useCulqiPayment()
+const { requestToken } = useStripePayment()
 
 const loading = ref(false)
 const saving = ref(false)
@@ -61,7 +61,7 @@ async function subscribe() {
   const details = { name: billing.value.name.trim(), email: billing.value.email.trim() }
 
   try {
-    // Primer mes del plan cobrado con una tarjeta de prueba en Culqi (sandbox).
+    // Primer mes del plan cobrado con una tarjeta de prueba en Stripe (modo test).
     const token = await requestToken({ title: `CompuCare · ${plan.name}`, amount: plan.price, email: details.email })
 
     saving.value = true
@@ -282,7 +282,7 @@ function renew() {
           <input id="billing-email" v-model="billing.email" class="cc-input" type="email" required />
         </div>
 
-        <p class="cc-dialog-desc">{{ t('common.culqiTestCards') }}</p>
+        <p class="cc-dialog-desc">{{ t('common.cardTestCards') }}</p>
 
         <div class="cc-dialog-actions">
           <button class="cc-secondary-btn" type="button" :disabled="saving" @click="billingVisible = false">

@@ -7,7 +7,7 @@ import { useConfirm } from 'primevue'
 import useQuotationStore from '../../application/quotation.store.js'
 import useTicketStore from '../../../service-requests/application/ticket.store.js'
 import useIamStore from '../../../iam/application/iam.store.js'
-import { useCulqiPayment } from '../../application/use-culqi-payment.js'
+import { useStripePayment } from '../../application/use-stripe-payment.js'
 import { useFeedback } from '../../../shared/presentation/use-feedback.js'
 import { formatDate, formatMoney } from '../../../shared/presentation/format.js'
 import PageHeader from '../../../shared/presentation/page-header.vue'
@@ -20,7 +20,7 @@ const confirm = useConfirm()
 const { ok, fail } = useFeedback()
 const { t } = useI18n({ useScope: 'global' })
 const { quotationStatusLabel } = useDomainLabels()
-const { requestToken } = useCulqiPayment()
+const { requestToken } = useStripePayment()
 const { refresh, refreshing } = useAutoRefresh(() => store.fetchQuotes())
 
 const isAdmin = computed(() => ['admin', 'company_manager'].includes(iam.role))
@@ -178,7 +178,7 @@ async function pay() {
   const email = payerEmail.value.trim()
 
   try {
-    // La tarjeta se ingresa en Culqi Checkout; CompuCare solo recibe el token de prueba.
+    // La tarjeta se ingresa en el campo seguro de Stripe; CompuCare solo recibe el PaymentMethod de prueba.
     const token = await requestToken({
       title: t('screens.quotations.payHeader', { id: quote.id }),
       amount: quote.total,
@@ -418,7 +418,7 @@ async function pay() {
           <i class="pi pi-check-circle"></i>
           <span>
             {{ t('screens.quotations.paidOn', { date: formatDate(selected.paidAt) }) }}
-            {{ t('screens.quotations.culqiCharge') }} <strong>{{ selected.receipt }}</strong>.
+            {{ t('screens.quotations.paymentReceipt') }} <strong>{{ selected.receipt }}</strong>.
           </span>
         </div>
 
@@ -521,7 +521,7 @@ async function pay() {
       </form>
     </pv-dialog>
 
-    <!-- Pago con Culqi en modo sandbox (administrador) -->
+    <!-- Pago con tarjeta en Stripe modo test (administrador) -->
     <pv-dialog
         v-model:visible="payVisible"
         :header="t('screens.quotations.payHeader', { id: selected?.id ?? '' })"
@@ -531,10 +531,10 @@ async function pay() {
       <form class="cc-form" @submit.prevent="pay">
         <div class="cc-banner cc-banner-info" style="margin-bottom: 0">
           <i class="pi pi-info-circle"></i>
-          <span>{{ t('common.culqiSandboxNote') }} <strong>{{ formatMoney(selected?.total) }}</strong>.</span>
+          <span>{{ t('common.cardTestNote') }} <strong>{{ formatMoney(selected?.total) }}</strong>.</span>
         </div>
 
-        <p class="cc-dialog-desc">{{ t('common.culqiTestCards') }}</p>
+        <p class="cc-dialog-desc">{{ t('common.cardTestCards') }}</p>
 
         <div class="cc-field">
           <label for="pay-email">{{ t('common.payerEmail') }}</label>

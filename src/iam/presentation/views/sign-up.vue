@@ -5,14 +5,14 @@ import { useI18n } from 'vue-i18n'
 import useIamStore from '../../application/iam.store.js'
 import useSubscriptionStore from '../../../subscriptions/application/subscription.store.js'
 import AuthLayout from '../../../shared/presentation/auth-layout.vue'
-import { useCulqiPayment } from '../../../quotations/application/use-culqi-payment.js'
+import { useStripePayment } from '../../../quotations/application/use-stripe-payment.js'
 
 const route = useRoute()
 const router = useRouter()
 const iam = useIamStore()
 const subscriptions = useSubscriptionStore()
 const { t } = useI18n({ useScope: 'global' })
-const { requestToken } = useCulqiPayment()
+const { requestToken } = useStripePayment()
 
 const form = ref({ companyName: '', ruc: '', name: '', email: '', password: '' })
 const planId = ref(route.query.plan ? Number(route.query.plan) : null)
@@ -42,7 +42,7 @@ async function submit() {
     }
 
     if (planId.value && plan.value) {
-      // Primer mes cobrado en Culqi (sandbox); CompuCare solo recibe el token de la tarjeta de prueba.
+      // Primer mes cobrado en Stripe (modo test); CompuCare solo recibe el PaymentMethod de la tarjeta de prueba.
       const token = await requestToken({
         title: `CompuCare · ${plan.value.name}`,
         amount: plan.value.price,
@@ -156,7 +156,7 @@ async function submit() {
           </span>
         </div>
 
-        <p class="cc-dialog-desc">{{ t('common.culqiTestCards') }}</p>
+        <p class="cc-dialog-desc">{{ t('common.cardTestCards') }}</p>
       </template>
 
       <button type="submit" class="cc-primary-btn cc-btn-block" :disabled="loading">

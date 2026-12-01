@@ -21,7 +21,7 @@ const useSubscriptionStore = defineStore('subscriptions', () => {
         }
     }
 
-    // El pago se hace con un token de Culqi (sandbox) creado en el navegador.
+    // El pago se hace con un PaymentMethod de Stripe (modo test) creado en el navegador.
     async function subscribe(planId, billing, token) {
         balance.value = (await api.subscribe(planId, billing, token)).data;
     }
