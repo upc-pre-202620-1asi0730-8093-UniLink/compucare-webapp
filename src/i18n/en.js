@@ -73,7 +73,6 @@ export default {
         loginError: 'Unable to sign in. Check your credentials and try again.',
         aboutProductLabel: 'About the Product',
         aboutProductTitle: 'Watch the CompuCare video',
-        aboutProductCaption: 'Sprint 3 · Opens in a new tab',
         forgotTitle: "Reset your password",
         forgotRequestSubtitle: "Enter your registered email address and we will send a password reset link.",
         forgotResetSubtitle: "Enter a new password to access CompuCare again.",

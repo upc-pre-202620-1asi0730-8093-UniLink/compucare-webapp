@@ -16,10 +16,8 @@ const message = ref('')
 const loading = ref(false)
 const loginSuccessful = ref(false)
 
-// Video "About the Product" (Sprint 3) alojado en Microsoft Stream / SharePoint de UPC.
-// SharePoint no permite incrustar stream.aspx en un iframe, por eso se abre en una nueva pestaña.
-const aboutProductVideoUrl =
-  'https://upcedupe-my.sharepoint.com/personal/u20231b331_upc_edu_pe/_layouts/15/stream.aspx?id=%2Fpersonal%2Fu20231b331%5Fupc%5Fedu%5Fpe%2FDocuments%2Fupc%2Dpre%2D202620%2D1asi0730%2D8093%2DUniLink%2Dabout%2Dthe%2Dproduct%2Dsprint%2D3%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8bfd98fc%2D862a%2D4d54%2D914a%2D4fec9ca703b1'
+// Video "About the Product" en YouTube, el mismo que se muestra en la landing page.
+const aboutProductVideoUrl = 'https://www.youtube-nocookie.com/embed/krseuLSyXZ0'
 
 async function handleLogin() {
   if (loading.value) return
@@ -88,23 +86,20 @@ async function handleLogin() {
           <h1>{{ t('auth.slogan') }}</h1>
           <p>{{ t('auth.sloganDescription') }}</p>
 
-          <a
-              class="about-product"
-              :href="aboutProductVideoUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-          >
-            <span class="about-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20">
-                <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
-              </svg>
-            </span>
-            <span class="about-text">
-              <span class="about-label">{{ t('auth.aboutProductLabel') }}</span>
-              <span class="about-title">{{ t('auth.aboutProductTitle') }}</span>
-              <span class="about-caption">{{ t('auth.aboutProductCaption') }}</span>
-            </span>
-          </a>
+          <div class="about-product">
+            <span class="about-label">{{ t('auth.aboutProductLabel') }}</span>
+            <span class="about-title">{{ t('auth.aboutProductTitle') }}</span>
+            <div class="about-video">
+              <iframe
+                  :src="aboutProductVideoUrl"
+                  :title="t('auth.aboutProductTitle')"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+              ></iframe>
+            </div>
+          </div>
         </div>
 
         <p class="brand-footer">Powered by UniLink</p>
@@ -396,45 +391,29 @@ async function handleLogin() {
 
 .about-product {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-direction: column;
+  gap: 4px;
   margin-top: 30px;
   padding: 16px 18px;
   border: 1px solid rgba(199, 241, 200, 0.28);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
-  text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.about-product:hover {
-  background: rgba(255, 255, 255, 0.11);
-  border-color: rgba(199, 241, 200, 0.55);
-  transform: translateY(-1px);
+.about-video {
+  margin-top: 10px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0b2228;
 }
 
-.about-product:focus-visible {
-  outline: 3px solid #c7f1c8;
-  outline-offset: 3px;
-}
-
-.about-play {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: #c7f1c8;
-  color: #112d35;
-}
-
-.about-text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
+.about-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .about-label {
@@ -448,11 +427,6 @@ async function handleLogin() {
 .about-title {
   font-size: 15px;
   font-weight: 700;
-}
-
-.about-caption {
-  font-size: 12px;
-  opacity: 0.7;
 }
 
 /* Panel derecho */

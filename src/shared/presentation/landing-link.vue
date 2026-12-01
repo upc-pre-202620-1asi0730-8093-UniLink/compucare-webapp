@@ -3,7 +3,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const DEFAULT_LANDING_URL = 'https://upc-pre-202620-1asi0730-8093-unilink.github.io/landing/'
+const DEFAULT_LANDING_URL = 'https://upc-pre-202620-1asi0730-8093-unilink.github.io/compucare-website/'
 
 const { t, locale } = useI18n({ useScope: 'global' })
 
