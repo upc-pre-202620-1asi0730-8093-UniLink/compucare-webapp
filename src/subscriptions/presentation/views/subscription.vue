@@ -4,9 +4,10 @@ import { computed, onMounted, ref } from 'vue'
 import { useConfirm } from 'primevue'
 import useSubscriptionStore from '../../application/subscription.store.js'
 import useIamStore from '../../../iam/application/iam.store.js'
-import { useCulqiPayment } from '../../../quotations/application/use-culqi-payment.js'
+import { useStripePayment } from '../../../quotations/application/use-stripe-payment.js'
 import { useFeedback } from '../../../shared/presentation/use-feedback.js'
 import { formatDate, formatMoney } from '../../../shared/presentation/format.js'
+import { maxDevicesOf } from '../../domain/plan-coverage.js'
 import PageHeader from '../../../shared/presentation/page-header.vue'
 import PageFooter from '../../../shared/presentation/page-footer.vue'
 
@@ -15,7 +16,7 @@ const iam = useIamStore()
 const confirm = useConfirm()
 const { ok, fail } = useFeedback()
 const { t } = useI18n({ useScope: 'global' })
-const { requestToken } = useCulqiPayment()
+const { requestToken } = useStripePayment()
 
 const loading = ref(false)
 const saving = ref(false)
@@ -61,7 +62,7 @@ async function subscribe() {
   const details = { name: billing.value.name.trim(), email: billing.value.email.trim() }
 
   try {
-    // Primer mes del plan cobrado con una tarjeta de prueba en Culqi (sandbox).
+    // Primer mes del plan cobrado con una tarjeta de prueba en Stripe (modo test).
     const token = await requestToken({ title: `CompuCare · ${plan.name}`, amount: plan.price, email: details.email })
 
     saving.value = true
@@ -237,11 +238,12 @@ function renew() {
                 </div>
 
                 <strong>{{ formatMoney(plan.price) }}</strong>
-                <span class="cc-stat-caption">por mes</span>
+                <span class="cc-stat-caption">{{ t('screens.subscription.perMonthCaption') }}</span>
 
                 <ul style="margin: 18px 0 22px; padding: 0; list-style: none; display: grid; gap: 10px; color: #344b51; font-size: 13px">
-                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ plan.hours }} horas de soporte</li>
-                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ plan.preventiveVisits }} visita(s) preventiva(s)</li>
+                  <li v-if="maxDevicesOf(plan)"><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ t('screens.subscription.planDevices', { count: maxDevicesOf(plan) }) }}</li>
+                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ t('screens.subscription.planHours', { count: plan.hours }) }}</li>
+                  <li><i class="pi pi-check" style="color: #087f75; margin-right: 8px"></i>{{ t('screens.subscription.planVisits', { count: plan.preventiveVisits }) }}</li>
                 </ul>
 
                 <button
@@ -282,7 +284,7 @@ function renew() {
           <input id="billing-email" v-model="billing.email" class="cc-input" type="email" required />
         </div>
 
-        <p class="cc-dialog-desc">{{ t('common.culqiTestCards') }}</p>
+        <p class="cc-dialog-desc">{{ t('common.cardTestCards') }}</p>
 
         <div class="cc-dialog-actions">
           <button class="cc-secondary-btn" type="button" :disabled="saving" @click="billingVisible = false">
