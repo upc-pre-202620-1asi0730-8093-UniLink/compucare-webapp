@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-11-30
+
+### Added
+- Culqi Checkout in sandbox mode (test keys and test cards only): card numbers are entered in Culqi's form and only a one-time token reaches the API.
+- Pay approved quotations, plan subscriptions, renewals and the first month on company sign-up with Culqi sandbox.
+
+### Changed
+- The demo API accepts Culqi test tokens and uses the same plan prices as the REST API.
+- Documentation of the Culqi sandbox configuration and test cards.
+
 ## [2.0.0] - 2026-11-30
 
 ### Added
