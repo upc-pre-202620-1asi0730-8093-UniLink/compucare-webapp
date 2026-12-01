@@ -11,7 +11,7 @@ El frontend agrupa interfaces por los cinco **Bounded Contexts** del producto. S
 | **Core** | BC04 — Service Requests | `src/service-requests/` | Tickets, asignaciones y diagnósticos |
 | **Core** | BC03 — Subscriptions and Coverage | `src/subscriptions/` | Planes, saldo de horas y mantenimientos |
 | **Supporting** | BC02 — Companies and Equipment | `src/equipment/` | Equipos, ubicaciones y su asignación |
-| **Supporting** | BC05 — Quotations and Payments | `src/quotations/` | Cotizaciones y pagos con Culqi en modo sandbox |
+| **Supporting** | BC05 — Quotations and Payments | `src/quotations/` | Cotizaciones y pagos con Stripe en modo test |
 | **Generic** | BC01 — Identity and Access | `src/iam/` | Login, usuarios, sesión y permisos |
 
 La interfaz se organiza en módulos con vistas `presentation`, lógica de aplicación y adaptadores HTTP `infrastructure`. **Las invariantes del dominio deben aplicarse y probarse en el backend**, no confiar exclusivamente en validaciones del navegador. Las clases de API del frontend constituyen consumidores de contratos HTTP; no son los agregados del dominio.
