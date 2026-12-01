@@ -73,7 +73,6 @@ export default {
         loginError: 'No se pudo iniciar sesión. Verifica tus credenciales e inténtalo nuevamente.',
         aboutProductLabel: 'About the Product',
         aboutProductTitle: 'Mira el video de CompuCare',
-        aboutProductCaption: 'Sprint 3 · Se abre en una nueva pestaña',
         forgotTitle: "Recuperar contraseña",
         forgotRequestSubtitle: "Ingresa tu correo registrado y te enviaremos un enlace para restablecer tu contraseña.",
         forgotResetSubtitle: "Ingresa tu nueva contraseña para volver a acceder a CompuCare.",
