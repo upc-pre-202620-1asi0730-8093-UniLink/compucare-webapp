@@ -103,5 +103,5 @@ El frontend se publica como **Azure Static Web App**, conectada a este repositor
 
 ## Repositorios del equipo
 
-- [Landing Page](https://github.com/upc-pre-202620-1asi0730-8093-UniLink/landing)
+- [Landing Page](https://github.com/upc-pre-202620-1asi0730-8093-UniLink/compucare-website)
 - [Project Report](https://github.com/upc-pre-202620-1asi0730-8093-UniLink/report)
